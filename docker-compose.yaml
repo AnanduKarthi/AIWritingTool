@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./server
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    ports:
+      - "8000:8000"
+    command: node --watch app
+
+  frontend:
+    build: ./client
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: npm run dev -- --host
+    depends_on:
+      - backend
+  npm:
+    build: ./
+    volumes:
+      - ./:/app
